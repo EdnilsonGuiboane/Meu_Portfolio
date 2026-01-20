@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
+import { Logo } from "./Logo";
 
 const navItems = [
   { label: "Sobre", href: "#sobre" },
@@ -24,6 +25,17 @@ export const Navigation = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Close mobile menu on resize to desktop
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <>
       <motion.header
@@ -32,22 +44,15 @@ export const Navigation = () => {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-          isScrolled ? "glass py-4" : "py-6"
+          isScrolled ? "glass py-3 md:py-4" : "py-4 md:py-6"
         )}
       >
-        <div className="container max-w-6xl mx-auto px-6">
+        <div className="container max-w-6xl mx-auto px-4 sm:px-6">
           <nav className="flex items-center justify-between">
-            <motion.a
-              href="#"
-              className="text-xl font-bold tracking-tight"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <span className="text-gradient">EDG</span>
-            </motion.a>
+            <Logo size="md" />
 
             {/* Desktop Navigation */}
-            <ul className="hidden md:flex items-center gap-8">
+            <ul className="hidden md:flex items-center gap-4 lg:gap-8">
               {navItems.map((item, index) => (
                 <motion.li
                   key={item.href}
@@ -67,15 +72,15 @@ export const Navigation = () => {
             </ul>
 
             {/* Theme Toggle & Mobile Menu */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4">
               <ThemeToggle />
               
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="md:hidden p-2 text-foreground"
+                className="md:hidden p-2 text-foreground rounded-lg hover:bg-secondary transition-colors"
                 aria-label="Toggle menu"
               >
-                {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
             </div>
           </nav>
@@ -86,30 +91,41 @@ export const Navigation = () => {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-background pt-24 px-6 md:hidden"
+            className="fixed inset-0 z-40 bg-background/95 backdrop-blur-md pt-20 px-4 sm:px-6 md:hidden"
           >
-            <ul className="flex flex-col gap-6">
-              {navItems.map((item, index) => (
+            <motion.ul 
+              className="flex flex-col gap-4 pt-4"
+              initial="closed"
+              animate="open"
+              variants={{
+                open: {
+                  transition: { staggerChildren: 0.05 }
+                },
+                closed: {}
+              }}
+            >
+              {navItems.map((item) => (
                 <motion.li
                   key={item.href}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.05 }}
+                  variants={{
+                    open: { opacity: 1, x: 0 },
+                    closed: { opacity: 0, x: -20 }
+                  }}
                 >
                   <a
                     href={item.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="text-2xl font-semibold text-foreground hover:text-primary transition-colors"
+                    className="block py-3 px-4 text-xl font-semibold text-foreground hover:text-primary hover:bg-secondary/50 rounded-xl transition-colors"
                   >
                     {item.label}
                   </a>
                 </motion.li>
               ))}
-            </ul>
+            </motion.ul>
           </motion.div>
         )}
       </AnimatePresence>

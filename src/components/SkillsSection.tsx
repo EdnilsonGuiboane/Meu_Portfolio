@@ -37,7 +37,7 @@ export const SkillsSection = () => {
         subtitle="Tecnologias e ferramentas que uso para dar vida às ideias."
       />
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {skillCategories.map((category, categoryIndex) => (
           <motion.div
             key={category.title}
@@ -46,16 +46,16 @@ export const SkillsSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: categoryIndex * 0.1 }}
             whileHover={{ y: -4 }}
-            className="p-6 rounded-2xl glass group"
+            className="p-4 sm:p-6 rounded-xl sm:rounded-2xl glass group"
           >
             {/* Category Header */}
-            <div className="flex items-center gap-3 mb-6">
-              <div className={`w-3 h-3 rounded-full bg-gradient-to-r ${category.color}`} />
-              <h3 className="text-lg font-semibold">{category.title}</h3>
+            <div className="flex items-center gap-3 mb-4 sm:mb-6">
+              <div className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-gradient-to-r ${category.color}`} />
+              <h3 className="text-base sm:text-lg font-semibold">{category.title}</h3>
             </div>
 
             {/* Skills Grid */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-1.5 sm:gap-2">
               {category.skills.map((skill, skillIndex) => (
                 <motion.span
                   key={skill}
@@ -64,7 +64,7 @@ export const SkillsSection = () => {
                   viewport={{ once: true }}
                   transition={{ delay: categoryIndex * 0.1 + skillIndex * 0.05 }}
                   whileHover={{ scale: 1.05 }}
-                  className="px-4 py-2 rounded-lg bg-secondary text-sm font-medium text-foreground hover:bg-primary/10 hover:text-primary transition-colors cursor-default"
+                  className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-md sm:rounded-lg bg-secondary text-xs sm:text-sm font-medium text-foreground hover:bg-primary/10 hover:text-primary transition-colors cursor-default"
                 >
                   {skill}
                 </motion.span>

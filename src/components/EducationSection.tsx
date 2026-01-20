@@ -26,7 +26,7 @@ export const EducationSection = () => {
         subtitle="Minha formação académica e desenvolvimento profissional contínuo."
       />
 
-      <div className="grid lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {/* Education Card */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -34,15 +34,15 @@ export const EducationSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
           whileHover={{ y: -4 }}
-          className="lg:col-span-1 p-6 rounded-2xl glass"
+          className="p-4 sm:p-6 rounded-xl sm:rounded-2xl glass"
         >
-          <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
-            <GraduationCap className="w-6 h-6 text-primary" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center mb-4 sm:mb-5">
+            <GraduationCap className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
           </div>
-          <h3 className="text-xl font-bold mb-2">Formação</h3>
-          <p className="text-foreground font-medium mb-1">{education.degree}</p>
-          <p className="text-muted-foreground text-sm mb-2">{education.institution}</p>
-          <span className="inline-block px-3 py-1 rounded-full bg-secondary text-xs font-medium text-muted-foreground">
+          <h3 className="text-lg sm:text-xl font-bold mb-2">Formação</h3>
+          <p className="text-foreground font-medium mb-1 text-sm sm:text-base">{education.degree}</p>
+          <p className="text-muted-foreground text-xs sm:text-sm mb-2">{education.institution}</p>
+          <span className="inline-block px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-secondary text-[10px] sm:text-xs font-medium text-muted-foreground">
             {education.period}
           </span>
         </motion.div>
@@ -54,13 +54,13 @@ export const EducationSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
           whileHover={{ y: -4 }}
-          className="lg:col-span-1 p-6 rounded-2xl glass"
+          className="p-4 sm:p-6 rounded-xl sm:rounded-2xl glass"
         >
-          <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
-            <Award className="w-6 h-6 text-primary" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center mb-4 sm:mb-5">
+            <Award className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
           </div>
-          <h3 className="text-xl font-bold mb-4">Certificações</h3>
-          <ul className="space-y-3">
+          <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">Certificações</h3>
+          <ul className="space-y-2 sm:space-y-3">
             {certifications.map((cert, index) => (
               <motion.li
                 key={index}
@@ -68,9 +68,9 @@ export const EducationSection = () => {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 + index * 0.1 }}
-                className="flex items-start gap-2 text-sm text-muted-foreground"
+                className="flex items-start gap-2 text-xs sm:text-sm text-muted-foreground"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-primary mt-1.5 sm:mt-2 shrink-0" />
                 <span>{cert}</span>
               </motion.li>
             ))}
@@ -84,13 +84,13 @@ export const EducationSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
           whileHover={{ y: -4 }}
-          className="lg:col-span-1 p-6 rounded-2xl glass"
+          className="p-4 sm:p-6 rounded-xl sm:rounded-2xl glass sm:col-span-2 lg:col-span-1"
         >
-          <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
-            <Languages className="w-6 h-6 text-primary" />
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center mb-4 sm:mb-5">
+            <Languages className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
           </div>
-          <h3 className="text-xl font-bold mb-4">Idiomas</h3>
-          <div className="space-y-4">
+          <h3 className="text-lg sm:text-xl font-bold mb-3 sm:mb-4">Idiomas</h3>
+          <div className="space-y-3 sm:space-y-4">
             {languages.map((lang, index) => (
               <motion.div
                 key={lang.name}
@@ -100,8 +100,8 @@ export const EducationSection = () => {
                 transition={{ delay: 0.2 + index * 0.1 }}
                 className="flex items-center justify-between"
               >
-                <span className="font-medium">{lang.name}</span>
-                <span className="px-3 py-1 rounded-full bg-secondary text-xs font-medium text-muted-foreground">
+                <span className="font-medium text-sm sm:text-base">{lang.name}</span>
+                <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-secondary text-[10px] sm:text-xs font-medium text-muted-foreground">
                   {lang.level}
                 </span>
               </motion.div>

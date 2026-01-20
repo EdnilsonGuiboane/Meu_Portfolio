@@ -39,11 +39,11 @@ export const ExperienceSection = () => {
       />
 
       <div className="relative">
-        {/* Timeline Line */}
-        <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-border md:-translate-x-px" />
+        {/* Timeline Line - adjusted for mobile */}
+        <div className="absolute left-6 sm:left-8 lg:left-1/2 top-0 bottom-0 w-px bg-border lg:-translate-x-px" />
 
         {/* Experience Items */}
-        <div className="space-y-12">
+        <div className="space-y-8 sm:space-y-12">
           {experiences.map((exp, index) => (
             <motion.div
               key={exp.company}
@@ -51,29 +51,29 @@ export const ExperienceSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.2 }}
-              className={`relative flex flex-col md:flex-row gap-8 ${
-                index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
+              className={`relative flex flex-col lg:flex-row gap-6 lg:gap-8 ${
+                index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
               }`}
             >
               {/* Timeline Dot */}
-              <div className="absolute left-8 md:left-1/2 w-4 h-4 -translate-x-1/2 rounded-full bg-primary glow z-10" />
+              <div className="absolute left-6 sm:left-8 lg:left-1/2 w-3 h-3 sm:w-4 sm:h-4 -translate-x-1/2 rounded-full bg-primary glow z-10" />
 
               {/* Content */}
-              <div className={`flex-1 ${index % 2 === 0 ? "md:pr-16 md:text-right" : "md:pl-16"} ml-16 md:ml-0`}>
+              <div className={`flex-1 ${index % 2 === 0 ? "lg:pr-12 xl:pr-16 lg:text-right" : "lg:pl-12 xl:pl-16"} ml-12 sm:ml-16 lg:ml-0`}>
                 <motion.div
                   whileHover={{ y: -4 }}
-                  className="p-6 rounded-2xl glass group"
+                  className="p-4 sm:p-6 rounded-xl sm:rounded-2xl glass group"
                 >
                   {/* Header */}
-                  <div className={`flex items-start gap-4 mb-4 ${index % 2 === 0 ? "md:flex-row-reverse" : ""}`}>
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
-                      <Briefcase className="w-6 h-6 text-primary" />
+                  <div className={`flex flex-col sm:flex-row items-start gap-3 sm:gap-4 mb-4 ${index % 2 === 0 ? "lg:flex-row-reverse" : ""}`}>
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+                      <Briefcase className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                     </div>
-                    <div className={index % 2 === 0 ? "md:text-right" : ""}>
-                      <h3 className="text-xl font-bold">{exp.role}</h3>
-                      <p className="text-primary font-medium">{exp.company}</p>
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
-                        <Calendar className="w-4 h-4" />
+                    <div className={`${index % 2 === 0 ? "lg:text-right" : ""} flex-1`}>
+                      <h3 className="text-lg sm:text-xl font-bold">{exp.role}</h3>
+                      <p className="text-primary font-medium text-sm sm:text-base">{exp.company}</p>
+                      <div className={`flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted-foreground mt-1 ${index % 2 === 0 ? "lg:justify-end" : ""}`}>
+                        <Calendar className="w-3 h-3 sm:w-4 sm:h-4" />
                         <span>{exp.period}</span>
                         {exp.current && (
                           <span className="px-2 py-0.5 rounded-full bg-green-500/10 text-green-500 text-xs font-medium">
@@ -85,7 +85,7 @@ export const ExperienceSection = () => {
                   </div>
 
                   {/* Responsibilities */}
-                  <ul className={`space-y-2 ${index % 2 === 0 ? "md:text-right" : ""}`}>
+                  <ul className={`space-y-2 ${index % 2 === 0 ? "lg:text-right" : ""}`}>
                     {exp.responsibilities.map((resp, i) => (
                       <motion.li
                         key={i}
@@ -93,9 +93,9 @@ export const ExperienceSection = () => {
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.3 + i * 0.1 }}
-                        className="text-muted-foreground text-sm flex items-start gap-2"
+                        className={`text-muted-foreground text-xs sm:text-sm flex items-start gap-2 ${index % 2 === 0 ? "lg:flex-row-reverse" : ""}`}
                       >
-                        <span className={`w-1.5 h-1.5 rounded-full bg-primary/60 mt-2 shrink-0 ${index % 2 === 0 ? "md:order-last" : ""}`} />
+                        <span className="w-1.5 h-1.5 rounded-full bg-primary/60 mt-1.5 sm:mt-2 shrink-0" />
                         <span>{resp}</span>
                       </motion.li>
                     ))}
@@ -104,7 +104,7 @@ export const ExperienceSection = () => {
               </div>
 
               {/* Spacer for alternating layout */}
-              <div className="hidden md:block flex-1" />
+              <div className="hidden lg:block flex-1" />
             </motion.div>
           ))}
         </div>
