@@ -41,21 +41,21 @@ export const ContactSection = () => {
           subtitle="Tenho interesse em oportunidades de colaboração e projectos desafiadores."
         />
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12">
           {/* Contact Info */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="space-y-6"
+            className="space-y-4 sm:space-y-6"
           >
-            <p className="text-lg text-muted-foreground">
+            <p className="text-base sm:text-lg text-muted-foreground">
               Estou sempre aberto a discutir novos projectos, ideias criativas ou oportunidades 
               de fazer parte das suas visões. Não hesite em entrar em contacto!
             </p>
 
-            <div className="space-y-4">
+            <div className="space-y-3 sm:space-y-4">
               {contactInfo.map((item, index) => (
                 <motion.div
                   key={item.label}
@@ -70,25 +70,25 @@ export const ContactSection = () => {
                       target={item.href.startsWith("http") ? "_blank" : undefined}
                       rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       whileHover={{ x: 4 }}
-                      className="flex items-center gap-4 p-4 rounded-xl glass group"
+                      className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg sm:rounded-xl glass group"
                     >
-                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                        <item.icon className="w-5 h-5 text-primary" />
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors shrink-0">
+                        <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                       </div>
-                      <div className="flex-1">
-                        <p className="text-sm text-muted-foreground">{item.label}</p>
-                        <p className="font-medium group-hover:text-primary transition-colors">{item.value}</p>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-xs sm:text-sm text-muted-foreground">{item.label}</p>
+                        <p className="font-medium text-sm sm:text-base group-hover:text-primary transition-colors truncate">{item.value}</p>
                       </div>
-                      <ArrowUpRight className="w-5 h-5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
                     </motion.a>
                   ) : (
-                    <div className="flex items-center gap-4 p-4 rounded-xl glass">
-                      <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <item.icon className="w-5 h-5 text-primary" />
+                    <div className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 rounded-lg sm:rounded-xl glass">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                        <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                       </div>
-                      <div>
-                        <p className="text-sm text-muted-foreground">{item.label}</p>
-                        <p className="font-medium">{item.value}</p>
+                      <div className="min-w-0">
+                        <p className="text-xs sm:text-sm text-muted-foreground">{item.label}</p>
+                        <p className="font-medium text-sm sm:text-base truncate">{item.value}</p>
                       </div>
                     </div>
                   )}
@@ -105,25 +105,25 @@ export const ContactSection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="flex items-center"
           >
-            <div className="w-full p-8 rounded-2xl glass text-center">
+            <div className="w-full p-6 sm:p-8 rounded-xl sm:rounded-2xl glass text-center">
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 3, repeat: Infinity }}
-                className="w-20 h-20 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-6"
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4 sm:mb-6"
               >
-                <Send className="w-10 h-10 text-primary" />
+                <Send className="w-8 h-8 sm:w-10 sm:h-10 text-primary" />
               </motion.div>
-              <h3 className="text-2xl font-bold mb-4">Pronto para Começar?</h3>
-              <p className="text-muted-foreground mb-6">
+              <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">Pronto para Começar?</h3>
+              <p className="text-muted-foreground text-sm sm:text-base mb-4 sm:mb-6">
                 Envie-me uma mensagem e vamos discutir como posso ajudar no seu próximo projecto.
               </p>
               <motion.a
                 href="mailto:guiboanee@gmail.com"
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-primary text-primary-foreground font-semibold text-lg transition-all glow"
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded-lg bg-primary text-primary-foreground font-semibold text-base sm:text-lg transition-all glow"
               >
-                <Mail className="w-5 h-5" />
+                <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
                 Enviar Email
               </motion.a>
             </div>
