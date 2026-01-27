@@ -1,10 +1,18 @@
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowLeft, ExternalLink, Github, CheckCircle2, Lightbulb, Target, Code2, Image } from "lucide-react";
+import { ArrowLeft, ExternalLink, Github, CheckCircle2, Lightbulb, Target, Code2, Image, Globe } from "lucide-react";
 import { getProjectById } from "@/data/projects";
 import { ThemeProvider } from "@/hooks/use-theme";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { Badge } from "@/components/ui/badge";
+
+const statusStyles = {
+  negotiation: "bg-yellow-500/20 text-yellow-400 border-yellow-500/30",
+  proposal: "bg-blue-500/20 text-blue-400 border-blue-500/30",
+  evaluation: "bg-purple-500/20 text-purple-400 border-purple-500/30",
+  completed: "bg-green-500/20 text-green-400 border-green-500/30"
+};
 
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
@@ -39,7 +47,7 @@ const ProjectDetail = () => {
             <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-30`} />
             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background" />
             
-            <div className="container max-w-5xl mx-auto px-6 py-16 relative z-10">
+            <div className="container max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 relative z-10">
               {/* Back Button */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
@@ -48,14 +56,14 @@ const ProjectDetail = () => {
               >
                 <Link
                   to="/#projetos"
-                  className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-8"
+                  className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors mb-6 sm:mb-8 text-sm sm:text-base"
                 >
-                  <ArrowLeft size={20} />
+                  <ArrowLeft size={18} className="sm:w-5 sm:h-5" />
                   Voltar aos Projetos
                 </Link>
               </motion.div>
 
-              <div className="flex flex-col lg:flex-row gap-8 items-start">
+              <div className="flex flex-col lg:flex-row gap-6 sm:gap-8 items-start">
                 {/* Project Info */}
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
@@ -63,25 +71,34 @@ const ProjectDetail = () => {
                   transition={{ duration: 0.6 }}
                   className="flex-1"
                 >
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className={`w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center`}>
-                      <Icon className={`w-8 h-8 ${project.accentColor}`} />
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+                    <div className="flex items-center gap-3 sm:gap-4">
+                      <div className={`w-12 h-12 sm:w-16 sm:h-16 rounded-xl sm:rounded-2xl bg-primary/10 flex items-center justify-center`}>
+                        <Icon className={`w-6 h-6 sm:w-8 sm:h-8 ${project.accentColor}`} />
+                      </div>
+                      <div>
+                        <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold">{project.title}</h1>
+                      </div>
                     </div>
-                    <div>
-                      <h1 className="text-4xl md:text-5xl font-bold">{project.title}</h1>
-                    </div>
+                    {project.status && project.statusLabel && (
+                      <Badge 
+                        className={`self-start sm:self-center text-xs sm:text-sm px-3 py-1 border ${statusStyles[project.status]}`}
+                      >
+                        {project.statusLabel}
+                      </Badge>
+                    )}
                   </div>
 
-                  <p className="text-xl text-muted-foreground mb-6 leading-relaxed">
+                  <p className="text-base sm:text-xl text-muted-foreground mb-4 sm:mb-6 leading-relaxed">
                     {project.fullDescription}
                   </p>
 
                   {/* Tags */}
-                  <div className="flex flex-wrap gap-2 mb-8">
+                  <div className="flex flex-wrap gap-2 mb-6 sm:mb-8">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-4 py-2 rounded-full bg-secondary text-sm font-medium"
+                        className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-secondary text-xs sm:text-sm font-medium"
                       >
                         {tag}
                       </span>
@@ -89,7 +106,20 @@ const ProjectDetail = () => {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="flex flex-wrap gap-4">
+                  <div className="flex flex-wrap gap-3 sm:gap-4">
+                    {project.liveUrl && (
+                      <motion.a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        whileHover={{ scale: 1.02, y: -2 }}
+                        whileTap={{ scale: 0.98 }}
+                        className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-primary text-primary-foreground text-sm sm:text-base font-semibold glow"
+                      >
+                        <Globe size={16} className="sm:w-[18px] sm:h-[18px]" />
+                        Ver Website
+                      </motion.a>
+                    )}
                     {project.demoUrl && (
                       <motion.a
                         href={project.demoUrl}
@@ -97,9 +127,9 @@ const ProjectDetail = () => {
                         rel="noopener noreferrer"
                         whileHover={{ scale: 1.02, y: -2 }}
                         whileTap={{ scale: 0.98 }}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold glow"
+                        className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-primary text-primary-foreground text-sm sm:text-base font-semibold glow"
                       >
-                        <ExternalLink size={18} />
+                        <ExternalLink size={16} className="sm:w-[18px] sm:h-[18px]" />
                         Ver Demo
                       </motion.a>
                     )}
@@ -110,13 +140,13 @@ const ProjectDetail = () => {
                         rel="noopener noreferrer"
                         whileHover={{ scale: 1.02, y: -2 }}
                         whileTap={{ scale: 0.98 }}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-lg glass font-semibold"
+                        className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg glass text-sm sm:text-base font-semibold"
                       >
-                        <Github size={18} />
+                        <Github size={16} className="sm:w-[18px] sm:h-[18px]" />
                         Ver Código
                       </motion.a>
                     )}
-                    {!project.demoUrl && !project.githubUrl && (
+                    {!project.demoUrl && !project.githubUrl && !project.liveUrl && (
                       <span className="px-4 py-2 rounded-lg bg-secondary/50 text-muted-foreground text-sm">
                         Projeto privado / Em desenvolvimento
                       </span>
