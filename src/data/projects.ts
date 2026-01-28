@@ -27,6 +27,7 @@ export interface Project {
   status?: "negotiation" | "proposal" | "evaluation" | "completed";
   statusLabel?: string;
   liveUrl?: string;
+  thumbnail?: string;
 }
 
 export const projects: Project[] = [
