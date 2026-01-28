@@ -152,9 +152,9 @@ export const HeroSection = () => {
               className="flex items-center gap-4 sm:gap-6"
             >
               {[
-                { icon: Github, href: "https://github.com/", label: "GitHub" },
-                { icon: Linkedin, href: "https://linkedin.com/in/ednilson-guiboane", label: "LinkedIn" },
-                { icon: Mail, href: "mailto:guiboanee@gmail.com", label: "Email" },
+                { icon: Github, href: "https://github.com/EdnilsonGuiboane", label: "GitHub" },
+                { icon: Linkedin, href: "https://www.linkedin.com/in/ednilson-de-bertus-guiboane-a4738a2b9/", label: "LinkedIn" },
+                { icon: Mail, href: "https://mail.google.com/mail/?view=cm&fs=1&to=guiboanee@gmail.com", label: "Email" },
               ].map(({ icon: Icon, href, label }) => (
                 <motion.a
                   key={label}

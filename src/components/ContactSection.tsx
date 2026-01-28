@@ -7,7 +7,7 @@ const contactInfo = [
     icon: Mail,
     label: "Email",
     value: "guiboanee@gmail.com",
-    href: "mailto:guiboanee@gmail.com",
+    href: "https://mail.google.com/mail/?view=cm&fs=1&to=guiboanee@gmail.com",
   },
   {
     icon: Phone,
@@ -25,7 +25,7 @@ const contactInfo = [
     icon: Linkedin,
     label: "LinkedIn",
     value: "linkedin.com/in/ednilson-guiboane",
-    href: "https://linkedin.com/in/ednilson-guiboane",
+    href: "https://www.linkedin.com/in/ednilson-de-bertus-guiboane-a4738a2b9/",
   },
 ];
 
@@ -118,7 +118,7 @@ export const ContactSection = () => {
                 Envie-me uma mensagem e vamos discutir como posso ajudar no seu próximo projecto.
               </p>
               <motion.a
-                href="mailto:guiboanee@gmail.com"
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=guiboanee@gmail.com"
                 whileHover={{ scale: 1.02, y: -2 }}
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 rounded-lg bg-primary text-primary-foreground font-semibold text-base sm:text-lg transition-all glow"

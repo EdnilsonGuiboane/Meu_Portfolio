@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, Heart } from "lucide-react";
 import { Logo } from "./Logo";
+import { SiGmail } from "react-icons/si";
+
 
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -15,9 +17,9 @@ export const Footer = () => {
           {/* Social Links */}
           <div className="flex items-center gap-3 sm:gap-4 order-last md:order-none">
             {[
-              { icon: Github, href: "https://github.com/", label: "GitHub" },
-              { icon: Linkedin, href: "https://linkedin.com/in/ednilson-guiboane", label: "LinkedIn" },
-              { icon: Mail, href: "mailto:guiboanee@gmail.com", label: "Email" },
+              { icon: Github, href: "https://github.com/EdnilsonGuiboane", label: "GitHub" },
+              { icon: Linkedin, href: "https://www.linkedin.com/in/ednilson-de-bertus-guiboane-a4738a2b9/", label: "LinkedIn" },
+              { icon: SiGmail, href: "https://mail.google.com/mail/?view=cm&fs=1&to=guiboanee@gmail.com", label: "Email" },
             ].map(({ icon: Icon, href, label }) => (
               <motion.a
                 key={label}
@@ -29,14 +31,14 @@ export const Footer = () => {
                 className="p-2 rounded-lg text-muted-foreground hover:text-foreground transition-colors"
                 aria-label={label}
               >
-                <Icon size={18} className="sm:w-5 sm:h-5" />
+                <Icon className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
               </motion.a>
             ))}
           </div>
 
           {/* Copyright */}
           <p className="text-xs sm:text-sm text-muted-foreground flex items-center gap-1">
-            Feito com <Heart className="w-3 h-3 sm:w-4 sm:h-4 text-red-500 fill-current" /> em Moçambique © {currentYear}
+            Feito por Ednilson Guiboane em Moçambique © {currentYear}
           </p>
         </div>
       </div>
