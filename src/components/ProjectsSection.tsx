@@ -59,7 +59,7 @@ export const ProjectsSection = () => {
     <SectionWrapper id="projetos">
       <SectionTitle
         title="Projetos"
-        subtitle="Soluções que desenvolvi — desde projectos pessoais a websites para clientes reais."
+        subtitle="Soluções que desenvolvi desde projectos pessoais a websites para clientes reais."
       />
 
       {/* FILTER TABS */}
